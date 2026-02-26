@@ -22,6 +22,10 @@ wp-config.php
 /dist/
 /vendor/
 
+# Playwright
+/test-results/
+/playwright-report/
+
 # Env
 .env
 .env.*
