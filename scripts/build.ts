@@ -38,7 +38,9 @@ function copyThemeFiles(): void {
 }
 
 function compileStyles(): void {
-  const scssFiles = findFiles('src', '.scss').concat(findFiles('blocks', '.scss'));
+  const scssFiles = findFiles('src', '.scss')
+    .filter((f) => !basename(f).startsWith('_'))
+    .concat(findFiles('blocks', '.scss'));
 
   for (const file of scssFiles) {
     const outFile = file.replace(/^src\//, '').replace(/\.scss$/, '.css');
@@ -60,7 +62,7 @@ function compileStyles(): void {
 }
 
 function compileScripts(): void {
-  const tsFiles = findFiles('src', '.ts');
+  const tsFiles = findFiles('src', '.ts').filter((f) => !f.includes('/scripts/'));
 
   for (const file of tsFiles) {
     const outFile = file.replace(/^src\//, '').replace(/\.ts$/, '.js');
@@ -71,7 +73,7 @@ function compileScripts(): void {
     buildSync({
       entryPoints: [file],
       outfile: outPath,
-      bundle: false,
+      bundle: true,
       minify: true,
       target: ['es2020'],
       platform: 'browser',
@@ -83,7 +85,7 @@ function compileScripts(): void {
 
 function writeVersionHash(): void {
   const cssHash = hashFile(join(THEME_OUTPUT_DIR, 'bcr-wp-styles.css'));
-  const jsHash = hashFile(join(THEME_OUTPUT_DIR, 'mobile-menu.js'));
+  const jsHash = hashFile(join(THEME_OUTPUT_DIR, 'bcr-wp-script.js'));
 
   const lines = [`<?php`, `define('BCR_STYLES_HASH', '${cssHash}');`, `define('BCR_SCRIPTS_HASH', '${jsHash}');`, ``];
   writeFileSync(join(THEME_OUTPUT_DIR, 'inc', 'version.php'), lines.join('\n'));

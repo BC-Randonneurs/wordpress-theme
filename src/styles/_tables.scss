@@ -1,0 +1,38 @@
+.wp-block-table thead,
+.wp-block-table thead th {
+  border: 1px solid var(--wp--preset--color--midblue) !important;
+  background: var(--wp--preset--color--midblue);
+  color: #fff;
+}
+
+.wp-block-table tbody tr:nth-child(odd) {
+  background: #f1f2f2;
+  border-top: 1px solid #bcbec0;
+  border-bottom: 1px solid #bcbec0;
+}
+
+.wp-block-table tbody tr:nth-child(odd):last-of-type {
+  border-bottom-color: var(--wp--preset--color--midblue);
+}
+
+.wp-block-table td {
+  border: none;
+}
+
+.wp-block-table tbody td {
+  border-left: 1px solid var(--wp--preset--color--midblue);
+}
+
+/** add 'news' to archive title 
+
+body.date .wp-block-query-title::after { content: " News"; } **/
+
+/* remove blur from gallery captions and replace with blue bg */
+.wp-block-gallery.has-nested-images figure.wp-block-image:has(figcaption)::before {
+  backdrop-filter: none !important;
+}
+
+.wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
+  background: var(--wp--preset--color--deepblue) !important;
+  text-shadow: none !important;
+}

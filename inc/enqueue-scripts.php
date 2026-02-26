@@ -5,10 +5,10 @@ function bcr_enqueue_scripts(): void {
 	if ( file_exists( $version_file ) ) {
 		require_once $version_file;
 	}
-	$version = defined( 'BCR_SCRIPTS_HASH' ) ? BCR_SCRIPTS_HASH : filemtime( get_template_directory() . '/mobile-menu.js' );
+	$version = defined( 'BCR_SCRIPTS_HASH' ) ? BCR_SCRIPTS_HASH : filemtime( get_template_directory() . '/bcr-wp-script.js' );
 	wp_enqueue_script(
-		'bcr-mobile-menu',
-		get_template_directory_uri() . '/mobile-menu.js',
+		'bcr-wp-script',
+		get_template_directory_uri() . '/bcr-wp-script.js',
 		array( 'jquery' ),
 		$version,
 		true

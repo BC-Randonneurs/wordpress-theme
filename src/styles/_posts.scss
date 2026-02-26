@@ -1,0 +1,106 @@
+/* posts and pages */
+
+body:not(.home) .entry-content h3,
+body:not(.home) .entry-content h4 {
+  margin-top: 50px !important;
+}
+
+body:not(.home) .entry-content h2 + h3 {
+  margin-top: 20px !important;
+}
+
+body.page:not(.home) .entry-content h2 {
+  margin-top: 50px !important;
+}
+
+body.page:not(.home) .entry-content .wp-block-group.has-background h2 {
+  margin-top: 0 !important;
+}
+
+body.page:not(.home) .entry-content h3 + p {
+  margin-block-start: 10px;
+}
+
+/* posts */
+
+.single .wp-block-image:not(.alignfull, .alignwide),
+.page .wp-block-image:not(.alignfull, .alignwide) {
+  margin-top: 4.1rem;
+  margin-bottom: 3.5rem;
+}
+
+.single .wp-post-image.placeholder,
+.page .wp-post-image.placeholder {
+  display: none;
+}
+
+.single figure:has(.placeholder),
+.page figure:has(.placeholder) {
+  display: none;
+}
+
+.blog .wp-post-image.placeholder,
+.blog figure:has(.placeholder) {
+  display: block;
+}
+
+.single .wp-block-image.alignfull figcaption,
+.page .wp-block-image.alignfull figcaption {
+  padding-left: var(--wp--style--root--padding-left);
+  padding-right: var(--wp--style--root--padding-right);
+}
+
+.single .wp-block-image.size-full figcaption,
+.page .wp-block-image.size-full figcaption {
+  text-align: center;
+}
+
+.blog .wp-block-query .wp-block-post-featured-image,
+body.date .wp-block-query .wp-block-post-featured-image,
+body.category .wp-block-query .wp-block-post-featured-image {
+  overflow: hidden;
+}
+
+.blog .news-index-grid-items,
+body.date .news-index-grid-items,
+body.category .news-index-grid-items {
+  min-height: 100%;
+}
+
+.blog .news-author,
+body.date .news-author,
+body.category .news-author {
+  font-family: Outfit, sans-serif;
+  font-weight: 500;
+  margin-block-start: 0;
+  display: block;
+}
+
+body.date .news-author,
+body.category .news-author {
+  padding-left: 25px;
+}
+
+.ride-cta a:hover {
+  color: var(--wp--preset--color—black) !important;
+}
+
+/* meeting minutes list */
+ul.meeting-minutes-list {
+  list-style: disc inside;
+}
+
+ul.meeting-minutes-list > li,
+ul.meeting-minutes-list > li > h6 {
+  margin-block: 0;
+}
+
+ul.meeting-minutes-list > li > h6 {
+  display: inline;
+  text-transform: none;
+  font-weight: 100;
+}
+
+.category-meeting-minutes .ride-cta {
+  display: none !important;
+}

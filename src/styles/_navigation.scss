@@ -1,0 +1,48 @@
+/* featured ride pages */
+
+.page-template-featured-rides .featured-ride-title {
+  margin-top: -200px !important;
+}
+
+nav li.current-menu-item > a {
+  font-weight: bold;
+}
+
+nav li.has-child a {
+  padding-bottom: 15px;
+  margin-top: 15px;
+}
+
+nav li a:hover {
+  color: var(--wp--preset--color--lightblue) !important;
+}
+
+nav li.has-child ul li a:hover {
+  color: var(--wp--preset--color--midblue) !important;
+}
+
+/* Change the WordPress default breakpoint to 725px */
+@media (width >= 725px) {
+  .wp-block-navigation__responsive-container-open:not(.always-shown) {
+    display: none !important;
+  }
+
+  .wp-block-navigation__responsive-container:not(.hidden-by-default, .is-menu-open) {
+    display: block !important;
+    width: 100%;
+    position: relative;
+    z-index: auto;
+    background-color: inherit;
+  }
+}
+
+/* Remove the WordPress default for 600px */
+@media (width >= 600px) {
+  .wp-block-navigation__responsive-container-open:not(.always-shown) {
+    display: flex;
+  }
+
+  .wp-block-navigation__responsive-container:not(.hidden-by-default, .is-menu-open) {
+    display: none;
+  }
+}

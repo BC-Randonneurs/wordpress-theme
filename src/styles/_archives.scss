@@ -1,0 +1,51 @@
+/*** dropdown menu for archives **/
+
+.wp-block-archives-dropdown {
+  min-width: 350px;
+  position: relative;
+}
+
+@media screen and (width <= 568px) {
+  .wp-block-archives-dropdown {
+    max-width: 100%;
+    min-width: 100px;
+    position: relative;
+  }
+}
+
+.wp-block-archives-dropdown select {
+  appearance: none;
+  width: 100%;
+  font-family: Outfit, sans-serif;
+  font-size: 1.15rem;
+  padding: 0.675em 6em 0.675em 1em;
+  background-color: #fff;
+  border: 1px solid var(--wp--preset--color--deepblue);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  color: var(--wp--preset--color--text);
+}
+
+.wp-block-archives-dropdown::before,
+.wp-block-archives-dropdown::after {
+  --size: 0.3rem;
+
+  position: absolute;
+  content: '';
+  right: 1rem;
+  pointer-events: none;
+}
+
+.wp-block-archives-dropdown::before {
+  border-left: var(--size) solid transparent;
+  border-right: var(--size) solid transparent;
+  border-bottom: var(--size) solid black;
+  top: 40%;
+}
+
+.wp-block-archives-dropdown::after {
+  border-left: var(--size) solid transparent;
+  border-right: var(--size) solid transparent;
+  border-top: var(--size) solid black;
+  top: 55%;
+}

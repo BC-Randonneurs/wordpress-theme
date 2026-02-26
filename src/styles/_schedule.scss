@@ -1,0 +1,32 @@
+/* schedule page */
+
+.page-template-schedule .r34ics-ajax-container {
+  max-width: 100%;
+}
+
+.ics-calendar-month-grid ul.events li.all-day {
+  font-weight: normal !important;
+}
+
+.ics-calendar-month-grid ul.events li > span a {
+  text-decoration: none;
+}
+
+.ics-calendar-month-grid ul.events li .descloc.hover_block span a {
+  text-decoration: underline;
+}
+
+.tribe-events-back {
+  display: none;
+}
+
+.tribe-events-schedule__separator {
+  color: var(--wp--preset--color—black) !important;
+}
+
+.ics-calendar-color-key-item {
+  padding: 0 !important;
+}
+
+/* hide author from announcements 
+body.category.category-announcements .news-author, .blog .category-announcements .news-author { display: none !important; } */

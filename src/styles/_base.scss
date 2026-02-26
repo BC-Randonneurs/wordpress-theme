@@ -1,0 +1,62 @@
+/* mobile nav breakpoint is 725px to switch to compact navigation */
+
+/* be sure to update all instances */
+
+html {
+  scroll-behavior: smooth;
+  height: 100vh;
+}
+
+strong {
+  font-weight: bold;
+}
+
+.wp-block-group.notice {
+  border-left: 2px solid var(--wp--preset--color--midblue);
+  background: var(--wp--preset--color--lightblue);
+  text-align: left;
+}
+
+.page aside ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+input.dt-input {
+  border: 1px solid var(--wp--preset--color--lightgrey);
+  border-radius: 6px;
+}
+
+/* eliminate gap between header and content */
+
+.home main,
+.home .entry-content {
+  margin-block-start: 0 !important;
+}
+
+header + .wp-block-columns-is-layout-flex {
+  min-height: 45vh;
+}
+
+.wp-block-separator {
+  border-top: 1px solid;
+}
+
+.wp-load-more__button {
+  border-radius: 5px;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.wp-site-blocks {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto auto auto;
+}
+
+footer {
+  grid-row: 3 / 4;
+}

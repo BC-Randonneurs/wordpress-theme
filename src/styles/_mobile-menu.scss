@@ -1,0 +1,151 @@
+/* mobile menu only */
+@media screen and (width <= 725px) {
+  .mobile-menu li {
+    font-size: 18px !important;
+  }
+
+  /*
+        enable show-hide on subnav on mobile
+        code adapted from https://github.com/WordPress/gutenberg/issues/38599#issuecomment-1915201441
+        add .is-menu-open to make sure it only applies to dialog */
+
+  .wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+    justify-content: center;
+  }
+
+  .wp-block-navigation
+    .wp-block-navigation__responsive-container.is-menu-open
+    .wp-block-navigation__responsive-dialog
+    ul
+    li {
+    width: 100%;
+  }
+
+  .wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-icon {
+    height: auto;
+    width: auto;
+    position: absolute;
+
+    /* border: 1px solid #ccc; */
+    padding: 3px;
+    right: 0;
+
+    /* top: 4px; */
+    top: 14px;
+  }
+
+  /* reposition icon for secondary level */
+  .wp-block-navigation
+    .wp-block-navigation__responsive-container.is-menu-open
+    ul
+    li.has-child
+    ul
+    li.has-child
+    .wp-block-navigation__submenu-icon {
+    top: 0;
+  }
+
+  .wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .wp-block-navigation__responsive-container.is-menu-open
+    .wp-block-navigation__responsive-container-content
+    .has-child
+    .wp-block-navigation__submenu-container {
+    display: none;
+    width: 90% !important;
+    padding-left: 10% !important;
+    padding-top: 10px !important;
+  }
+
+  .wp-block-navigation__responsive-container.is-menu-open
+    .wp-block-navigation__responsive-container-content
+    .wp-block-navigation__submenu-icon {
+    display: block;
+  }
+
+  .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+  .wp-block-navigation__responsive-container.is-menu-open
+    .wp-block-navigation__responsive-container-content
+    .wp-block-navigation-item {
+    align-content: flex-start !important;
+    align-items: flex-start !important;
+  }
+
+  /* make ul full width */
+  .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+    width: 100% !important;
+    row-gap: 14px !important;
+  }
+
+  /* BCR-specific styling */
+  .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item:not(first-of-type) {
+    border-top: 1px solid var(--wp--preset--color--midblue);
+    padding-top: 15px;
+  }
+
+  .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item.has-child {
+    padding-top: 0;
+  }
+
+  .wp-block-navigation__responsive-container.is-menu-open
+    .wp-block-navigation__responsive-container-content
+    .has-child
+    .wp-block-navigation__submenu-container
+    > li {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .wp-block-navigation__responsive-container.is-menu-open
+    .wp-block-navigation__responsive-container-content
+    .has-child
+    .wp-block-navigation__submenu-container
+    > li
+    a {
+    width: 90%;
+  }
+
+  .wp-block-navigation__responsive-container.is-menu-open a:hover,
+  .wp-block-navigation__responsive-container.is-menu-open a:active {
+    color: var(--wp--preset--color--midblue) !important;
+  }
+
+  .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+    font-size: 21px;
+  }
+
+  .has-modal-open .wp-block-navigation__responsive-close {
+    max-width: 100%;
+  }
+}
+
+/* hide fourth mobile nav item on smallest screens e.g. 16 pro, 13 pro */
+@media screen and (width <= 435px) {
+  .mobile-menu li:nth-child(4) {
+    display: none;
+  }
+
+  .mobile-menu {
+    gap: 25px !important; /* space between menu items */
+    margin-left: 2.9vw !important; /* space between hamburger and menu approx 10px */
+  }
+}
+
+@media screen and (width <= 360px) {
+  .site-title-tagline {
+    width: 63vw !important;
+  }
+
+  .site-title-tagline h1,
+  .wp-block-site-title {
+    font-size: 18px !important;
+  }
+
+  .mobile-menu {
+    gap: 25px !important; /* space between menu items */
+    margin-left: 0 !important; /* space between hamburger and menu */
+  }
+}
