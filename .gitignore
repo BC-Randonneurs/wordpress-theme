@@ -1,0 +1,27 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.cursor/
+.claude/
+
+# Node
+node_modules/
+
+# WordPress
+*.log
+wp-config.php
+
+# Build artifacts
+/dist/
+/vendor/
+
+# Env
+.env
+.env.*

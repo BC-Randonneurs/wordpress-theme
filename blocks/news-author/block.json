@@ -1,0 +1,29 @@
+{
+	"name": "acf/author",
+	"title": "News author",
+	"description": "A custom block for news authors",
+	"style": [ "file:./news-author.css" ],
+	"category": "Text",
+	"icon": "admin-users",
+	"keywords": ["author", "news"],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "news-author.php",
+		"usePostMeta": "false"
+	},
+	"supports": {
+		"postTypes": ["post"],
+		"align": ["left", "wide", "full" ],
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"appearance": true,
+			"font": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"blockGap": true
+		}
+	}
+}
