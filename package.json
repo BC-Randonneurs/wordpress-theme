@@ -1,0 +1,31 @@
+{
+  "name": "bcr-wordpress-theme",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "lint:types": "tsc --noEmit",
+    "lint:styles": "stylelint 'src/**/*.scss' 'blocks/**/*.scss'",
+    "lint": "run-s lint:*"
+  },
+  "browserslist": ["> 0.2%", "last 4 versions", "not dead"],
+  "stylelint": {
+    "extends": "stylelint-config-standard-scss",
+    "rules": {
+      "selector-class-pattern": null,
+      "custom-property-pattern": null,
+      "no-descending-specificity": null
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "browserslist": "^4",
+    "lightningcss": "^1.29",
+    "npm-run-all2": "^7",
+    "sass": "^1.86",
+    "stylelint": "^16",
+    "stylelint-config-standard-scss": "^14",
+    "tsx": "^4",
+    "typescript": "^5"
+  }
+}

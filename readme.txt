@@ -15,6 +15,11 @@ A theme specifically designed for BC Randonneurs
 
 == Changelog ==
 
+= 1.1.0 =
+* Add SASS + lightningcss build system (yarn build outputs deployable theme to dist/)
+* Move stylesheets to src/ as SCSS source files
+* Add content-hash cache busting for enqueued CSS
+
 = 1.0.0 =
 * Initial release
 

@@ -694,7 +694,7 @@ body.date .wp-block-query-title::after { content: " News"; } **/
 	}
 	
 	.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
-		max-width: calc 100vw - ((var(--wp--style--root--padding-right) * 2));
+		max-width: calc(100vw - (var(--wp--style--root--padding-right) * 2));
 	}
 	
 	.is-layout-constrained .wp-block-image.alignfull {
