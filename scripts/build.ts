@@ -5,7 +5,8 @@ import * as sass from "sass";
 import { transform, browserslistToTargets } from "lightningcss";
 import browserslist from "browserslist";
 
-const DIST = "dist";
+const DIST_DIR = "dist";
+const THEME_OUTPUT_DIR = join(DIST_DIR, "bc-randonneurs");
 const targets = browserslistToTargets(browserslist());
 
 clean();
@@ -14,8 +15,8 @@ compileStyles();
 writeVersionHash();
 
 function clean(): void {
-  rmSync(DIST, { recursive: true, force: true });
-  mkdirSync(DIST, { recursive: true });
+  rmSync(DIST_DIR, { recursive: true, force: true });
+  mkdirSync(DIST_DIR, { recursive: true });
 }
 
 function copyThemeFiles(): void {
@@ -23,13 +24,13 @@ function copyThemeFiles(): void {
   const files = ["functions.php", "readme.txt", "screenshot.png", "style.css", "theme.json"];
 
   for (const dir of dirs) {
-    cpSync(dir, join(DIST, dir), { recursive: true });
+    cpSync(dir, join(THEME_OUTPUT_DIR, dir), { recursive: true });
   }
   for (const file of files) {
-    copyFileSync(file, join(DIST, file));
+    copyFileSync(file, join(THEME_OUTPUT_DIR, file));
   }
 
-  for (const f of findFiles(DIST, ".scss")) {
+  for (const f of findFiles(THEME_OUTPUT_DIR, ".scss")) {
     rmSync(f);
   }
 }
@@ -39,7 +40,7 @@ function compileStyles(): void {
 
   for (const file of scssFiles) {
     const outFile = file.replace(/^src\//, "").replace(/\.scss$/, ".css");
-    const outPath = join(DIST, outFile);
+    const outPath = join(THEME_OUTPUT_DIR, outFile);
 
     mkdirSync(dirname(outPath), { recursive: true });
 
@@ -57,9 +58,9 @@ function compileStyles(): void {
 }
 
 function writeVersionHash(): void {
-  const css = readFileSync(join(DIST, "bcr-wp-styles.css"));
+  const css = readFileSync(join(THEME_OUTPUT_DIR, "bcr-wp-styles.css"));
   const hash = createHash("md5").update(css).digest("hex").slice(0, 8);
-  writeFileSync(join(DIST, "inc", "version.php"), `<?php define('BCR_STYLES_HASH', '${hash}');\n`);
+  writeFileSync(join(THEME_OUTPUT_DIR, "inc", "version.php"), `<?php define('BCR_STYLES_HASH', '${hash}');\n`);
   console.log(`  version.php (hash: ${hash})`);
 }
 
