@@ -1,9 +1,10 @@
 {
   "name": "bcr-wordpress-theme",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "scripts": {
     "build": "tsx scripts/build.ts",
+    "version": "tsx scripts/sync-version.ts",
     "lint:types": "tsc --noEmit",
     "lint:styles": "stylelint 'src/**/*.scss' 'blocks/**/*.scss'",
     "lint:format": "prettier --check 'src/**/*.{ts,scss}' 'blocks/**/*.scss' 'scripts/**/*.ts'",

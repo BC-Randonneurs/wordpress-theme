@@ -12,8 +12,22 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 A theme specifically designed for BC Randonneurs
 
+To build it, have the version of node specified in .node-version
+command: npm run build
+copy the output from dist/
+
+Run validation tests after copying via npm run test:e2e
+
+Increment the version with npm version minor --no-git-tag-version
+(or major, or patch)
 
 == Changelog ==
+
+= 1.3.0 =
+
+* Split SCSS into partials (styles/ directory)
+* Add JS entry point (bcr-wp-script.ts) with module bundling
+* Add version sync script (npm version syncs style.css automatically)
 
 = 1.2.0 =
 
