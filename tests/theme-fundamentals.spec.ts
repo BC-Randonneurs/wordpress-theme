@@ -1,11 +1,20 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Theme stylesheet", () => {
+  test("bcr-wp-styles.css is enqueued with a version param", async ({ page }) => {
+    await page.goto("/");
+
+    const link = page.locator('link#bcr-wp-styles-css');
+    await expect(link).toHaveCount(1);
+    const href = await link.getAttribute("href");
+
+    expect(href).toMatch(/bcr-wp-styles\.css\?ver=/);
+  });
+
   test("global theme styles are present with theme color variables", async ({ page }) => {
     await page.goto("/");
 
-    // WP block themes inline all styles via global-styles-inline-css
-    const globalStyles = page.locator('style[id="global-styles-inline-css"]');
+    const globalStyles = page.locator('style#global-styles-inline-css');
     await expect(globalStyles).toHaveCount(1);
 
     const content = await globalStyles.textContent();

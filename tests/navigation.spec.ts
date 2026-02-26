@@ -67,6 +67,16 @@ test.describe("Navigation - mobile menu overlay", () => {
 
     await expect(overlay).toHaveScreenshot("mobile-menu-open.png");
 
+    const submenuToggles = overlay.locator('button[aria-label*="submenu"]');
+    const toggleCount = await submenuToggles.count();
+    for (let i = 0; i < toggleCount; i++) {
+      await submenuToggles.nth(i).scrollIntoViewIfNeeded();
+      await submenuToggles.nth(i).evaluate((btn: HTMLButtonElement) =>
+        btn.click()
+      );
+    }
+    await page.waitForTimeout(500);
+
     const fullHeight = await overlay.evaluate(
       (el) => el.scrollHeight
     );
@@ -77,15 +87,15 @@ test.describe("Navigation - mobile menu overlay", () => {
     await context.close();
   });
 
-  // site bug: submenus are currently open by default instead of collapsed
-  test.fixme("submenus are collapsed by default", async ({ browser }) => {
+  test("submenus are collapsed by default", async ({ browser }) => {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
     });
     const page = await context.newPage();
     await page.goto("/");
 
-    page.getByRole("button", { name: /menu/i }).first().click();
+    const hamburger = page.getByRole("button", { name: /menu/i }).first();
+    await hamburger.click();
 
     const overlay = page.locator(
       ".wp-block-navigation__responsive-container.is-menu-open"
