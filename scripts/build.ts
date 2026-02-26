@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import * as sass from "sass";
 import { transform, browserslistToTargets } from "lightningcss";
 import browserslist from "browserslist";
+import { buildSync } from "esbuild";
 
 const DIST_DIR = "dist";
 const THEME_OUTPUT_DIR = join(DIST_DIR, "bc-randonneurs");
@@ -12,6 +13,7 @@ const targets = browserslistToTargets(browserslist());
 clean();
 copyThemeFiles();
 compileStyles();
+compileScripts();
 writeVersionHash();
 
 function clean(): void {
@@ -57,11 +59,44 @@ function compileStyles(): void {
   }
 }
 
+function compileScripts(): void {
+  const tsFiles = findFiles("src", ".ts");
+
+  for (const file of tsFiles) {
+    const outFile = file.replace(/^src\//, "").replace(/\.ts$/, ".js");
+    const outPath = join(THEME_OUTPUT_DIR, outFile);
+
+    mkdirSync(dirname(outPath), { recursive: true });
+
+    buildSync({
+      entryPoints: [file],
+      outfile: outPath,
+      bundle: false,
+      minify: true,
+      target: ["es2020"],
+      platform: "browser",
+    });
+
+    console.log(`  ${file} -> ${outPath}`);
+  }
+}
+
 function writeVersionHash(): void {
-  const css = readFileSync(join(THEME_OUTPUT_DIR, "bcr-wp-styles.css"));
-  const hash = createHash("md5").update(css).digest("hex").slice(0, 8);
-  writeFileSync(join(THEME_OUTPUT_DIR, "inc", "version.php"), `<?php define('BCR_STYLES_HASH', '${hash}');\n`);
-  console.log(`  version.php (hash: ${hash})`);
+  const cssHash = hashFile(join(THEME_OUTPUT_DIR, "bcr-wp-styles.css"));
+  const jsHash = hashFile(join(THEME_OUTPUT_DIR, "mobile-menu.js"));
+
+  const lines = [
+    `<?php`,
+    `define('BCR_STYLES_HASH', '${cssHash}');`,
+    `define('BCR_SCRIPTS_HASH', '${jsHash}');`,
+    ``,
+  ];
+  writeFileSync(join(THEME_OUTPUT_DIR, "inc", "version.php"), lines.join("\n"));
+  console.log(`  version.php (styles: ${cssHash}, scripts: ${jsHash})`);
+}
+
+function hashFile(path: string): string {
+  return createHash("md5").update(readFileSync(path)).digest("hex").slice(0, 8);
 }
 
 function findFiles(dir: string, ext: string): string[] {

@@ -5,5 +5,5 @@
     "moduleResolution": "bundler",
     "target": "ES2022"
   },
-  "include": ["scripts", "tests", "playwright.config.ts"]
+  "include": ["scripts", "src", "tests", "playwright.config.ts"]
 }
