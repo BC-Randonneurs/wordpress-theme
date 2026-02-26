@@ -47,23 +47,14 @@ test.describe("Typography", () => {
   test("Outfit font is loaded via @font-face", async ({ page }) => {
     await page.goto("/");
 
-    // Inspecting @font-face rules requires walking stylesheet objects
-    const hasOutfit = await page.evaluate(() => {
-      for (const sheet of document.styleSheets) {
-        try {
-          for (const rule of sheet.cssRules) {
-            if (
-              rule instanceof CSSFontFaceRule &&
-              rule.style.fontFamily.includes("Outfit")
-            ) {
-              return true;
-            }
-          }
-        } catch {
-          // cross-origin sheets will throw
-        }
-      }
-      return false;
+    const hasOutfit = await page.evaluate(async () => {
+      await document.fonts.ready;
+      let found = false;
+      document.fonts.forEach((f) => {
+        if (f.family.replace(/"/g, "") === "Outfit" && f.status === "loaded")
+          found = true;
+      });
+      return found;
     });
 
     expect(hasOutfit).toBe(true);
@@ -72,22 +63,17 @@ test.describe("Typography", () => {
   test("Public Sans font is loaded via @font-face", async ({ page }) => {
     await page.goto("/");
 
-    const hasPublicSans = await page.evaluate(() => {
-      for (const sheet of document.styleSheets) {
-        try {
-          for (const rule of sheet.cssRules) {
-            if (
-              rule instanceof CSSFontFaceRule &&
-              rule.style.fontFamily.includes("Public Sans")
-            ) {
-              return true;
-            }
-          }
-        } catch {
-          // cross-origin sheets will throw
-        }
-      }
-      return false;
+    const hasPublicSans = await page.evaluate(async () => {
+      await document.fonts.ready;
+      let found = false;
+      document.fonts.forEach((f) => {
+        if (
+          f.family.replace(/"/g, "") === "Public Sans" &&
+          f.status === "loaded"
+        )
+          found = true;
+      });
+      return found;
     });
 
     expect(hasPublicSans).toBe(true);

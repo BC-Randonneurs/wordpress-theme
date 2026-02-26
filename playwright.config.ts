@@ -22,5 +22,19 @@ export default defineConfig({
         viewport: { width: 1280, height: 800 },
       },
     },
+    {
+      name: "firefox",
+      use: {
+        browserName: "firefox",
+        viewport: { width: 1280, height: 800 },
+      },
+    },
+    {
+      name: "webkit",
+      use: {
+        browserName: "webkit",
+        viewport: { width: 1280, height: 800 },
+      },
+    },
   ],
 });
