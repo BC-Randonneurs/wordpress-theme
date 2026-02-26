@@ -19,7 +19,7 @@ function clean(): void {
 }
 
 function copyThemeFiles(): void {
-  const dirs = ["acf-json", "assets", "blocks", "parts", "patterns", "templates"];
+  const dirs = ["acf-json", "assets", "blocks", "inc", "parts", "patterns", "templates"];
   const files = ["functions.php", "readme.txt", "screenshot.png", "style.css", "theme.json"];
 
   for (const dir of dirs) {
@@ -59,7 +59,7 @@ function compileStyles(): void {
 function writeVersionHash(): void {
   const css = readFileSync(join(DIST, "bcr-wp-styles.css"));
   const hash = createHash("md5").update(css).digest("hex").slice(0, 8);
-  writeFileSync(join(DIST, "version.php"), `<?php define('BCR_STYLES_HASH', '${hash}');\n`);
+  writeFileSync(join(DIST, "inc", "version.php"), `<?php define('BCR_STYLES_HASH', '${hash}');\n`);
   console.log(`  version.php (hash: ${hash})`);
 }
 
