@@ -6,6 +6,8 @@
     "build": "tsx scripts/build.ts",
     "lint:types": "tsc --noEmit",
     "lint:styles": "stylelint 'src/**/*.scss' 'blocks/**/*.scss'",
+    "lint:format": "prettier --check 'src/**/*.{ts,scss}' 'blocks/**/*.scss' 'scripts/**/*.ts'",
+    "format": "prettier --write 'src/**/*.{ts,scss}' 'blocks/**/*.scss' 'scripts/**/*.ts'",
     "lint": "run-s lint:*",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed --workers=1 --project=chromium",
@@ -16,6 +18,11 @@
     "last 4 versions",
     "not dead"
   ],
+  "prettier": {
+    "printWidth": 120,
+    "singleQuote": true,
+    "trailingComma": "all"
+  },
   "stylelint": {
     "extends": "stylelint-config-standard-scss",
     "rules": {
@@ -32,6 +39,7 @@
     "esbuild": "^0.27.3",
     "lightningcss": "^1.29",
     "npm-run-all2": "^7",
+    "prettier": "^3.8.1",
     "sass": "^1.86",
     "stylelint": "^16",
     "stylelint-config-standard-scss": "^14",
